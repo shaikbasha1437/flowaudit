@@ -1,0 +1,23 @@
+# Invented pull_request_target workflow for a fictional label bot, with planted problems.
+name: Label pull requests
+
+on:
+  pull_request_target:
+    types: [opened, edited]
+
+permissions: write-all
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Read the title
+        run: |
+          echo "Title: ${{ github.event.pull_request.title }}"
+          echo "Branch: ${{ github.event.pull_request.head.ref }}"
+      - name: Check the condition
+        if: ${{ 'false' }}
+        run: echo never

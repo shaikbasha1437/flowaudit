@@ -1,0 +1,51 @@
+# Invented CI workflow for a fictional docs site, with planted problems.
+name: Docs site CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  issue_comment:
+    types: [created]
+
+env:
+  DEPLOY_PASSWORD: fake-deploy-pass-123
+
+jobs:
+  build:
+    runs-on: self-hosted
+    continue-on-error: true
+    container: node:latest
+    services:
+      db:
+        image: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vendor/setup-tool@v2
+      - uses: docker://alpine:latest
+      - name: Greet the pull request
+        run: echo "Thanks for ${{ github.event.pull_request.title }}"
+      - name: Save the branch name
+        run: echo "BRANCH=${{ github.head_ref }}" >> "$GITHUB_ENV"
+      - name: Show a secret
+        run: echo "${{ secrets.DEPLOY_TOKEN }}"
+      - name: Dump secrets
+        env:
+          ALL: ${{ toJSON(secrets) }}
+        run: ./deploy.sh
+      - name: Old output syntax
+        run: echo "::set-output name=result::ok"
+      - name: Old env syntax
+        run: echo "::set-env name=A::b"
+      - name: Install a tool
+        run: curl -sSL https://install.example.com/tool.sh | bash
+      - name: Maybe skip
+        if: "false"
+        run: echo skipped
+      - name: Flaky step
+        continue-on-error: true
+        run: npm test
+
+  call-tools:
+    uses: vendor/workflows/.github/workflows/tools.yml@main
+    secrets: inherit

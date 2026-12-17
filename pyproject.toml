@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flowaudit"
+version = "0.1.0"
+description = "Audit GitHub Actions workflow files for script injection, unpinned actions, broad permissions, secret leaks and reliability issues."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Basha Shaik" }]
+keywords = [
+  "github-actions",
+  "workflow",
+  "security",
+  "audit",
+  "ci",
+  "sarif",
+  "lint",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov>=4", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/shaikbasha1437/flowaudit"
+Source = "https://github.com/shaikbasha1437/flowaudit"
+Issues = "https://github.com/shaikbasha1437/flowaudit/issues"
+Changelog = "https://github.com/shaikbasha1437/flowaudit/blob/main/CHANGELOG.md"
+Demo = "https://shaikbasha1437.github.io/flowaudit/"
+
+[project.scripts]
+flowaudit = "flowaudit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flowaudit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/flowaudit", "tests", "examples", "scripts", "docs", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["flowaudit"]
+branch = true
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true

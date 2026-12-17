@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Install the package with test extras
+        run: python -m pip install -e ".[test]"
+      - name: Lint
+        run: |
+          ruff check src tests scripts
+          ruff format --check src tests scripts
+      - name: Tests and coverage (engine, CLI, README, hygiene)
+        run: python -m pytest --cov --cov-report=term-missing
+      - name: Browser demo parity under Node
+        run: |
+          for f in docs/*.js; do node --check "$f"; done
+          python -m pytest tests/test_demo.py -q -p no:cacheprovider
+      - name: Command line smoke test
+        run: |
+          flowaudit rules > /dev/null
+          flowaudit demo --clean
+          status=0
+          flowaudit demo || status=$?
+          test "$status" -eq 1
+          flowaudit demo --json > /dev/null || true
+          flowaudit demo --sarif > sarif.json || true
+          python -c "import json; json.load(open('sarif.json'))"
+          flowaudit demo --html > report.html || true
+          flowaudit demo --markdown > /dev/null || true
+      - name: Build and check the distribution
+        if: matrix.python-version == '3.13'
+        run: |
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*

@@ -927,5 +927,5 @@
     VERSION: VERSION, RULES: RULES_LIST, auditText: auditText, buildResult: buildResult, render: render,
     WorkflowError: WorkflowError, summarize: summarize
   };
-  if (isNode) module.exports = api; else root.Flowaudit = api;
+  if (isNode) module.exports = api; else root.FLOWAUDIT = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

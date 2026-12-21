@@ -8,7 +8,16 @@ It checks script injection from untrusted expression contexts, untrusted writes 
 
 ## Install
 
-flowaudit is not on PyPI yet. Install it from GitHub:
+[![PyPI](https://img.shields.io/pypi/v/flowaudit)](https://pypi.org/project/flowaudit/)
+[![CI](https://github.com/shaikbasha1437/flowaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikbasha1437/flowaudit/actions/workflows/ci.yml)
+
+Install from PyPI:
+
+```bash
+pip install flowaudit
+```
+
+Or install from GitHub:
 
 ```bash
 pip install "flowaudit @ git+https://github.com/shaikbasha1437/flowaudit.git"
@@ -75,7 +84,7 @@ for finding in result["findings"]:
 ## GitHub Actions
 
 ```yaml
-- run: pip install "flowaudit @ git+https://github.com/shaikbasha1437/flowaudit.git"
+- run: pip install flowaudit
 - run: flowaudit audit .github/workflows --fail-on error
 - run: flowaudit audit .github/workflows --sarif --fail-on none > flowaudit.sarif
 ```

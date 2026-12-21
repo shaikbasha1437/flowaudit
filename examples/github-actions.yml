@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install "flowaudit @ git+https://github.com/shaikbasha1437/flowaudit.git"
+      - run: pip install flowaudit
       - name: Audit workflows
         run: |
           flowaudit audit .github/workflows --markdown --fail-on none >> "$GITHUB_STEP_SUMMARY"

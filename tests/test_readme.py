@@ -15,7 +15,12 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 def test_readme_basics():
     assert README.startswith("# flowaudit")
-    assert "not on PyPI yet" in README
+    assert "not on PyPI yet" not in README
+    assert "pip install flowaudit\n" in README
+    assert (
+        "[![PyPI](https://img.shields.io/pypi/v/flowaudit)](https://pypi.org/project/flowaudit/)"
+        in README
+    )
     assert 'pip install "flowaudit @ git+https://github.com/shaikbasha1437/flowaudit.git"' in README
     assert "https://shaikbasha1437.github.io/flowaudit/" in README
     for word in (
@@ -59,6 +64,8 @@ def test_readme_cli_examples_run():
 
 def test_examples_exist():
     workflow = (ROOT / "examples" / "github-actions.yml").read_text(encoding="utf-8")
-    assert "git+https://github.com/shaikbasha1437/flowaudit.git" in workflow
+    assert "pip install flowaudit\n" in workflow
+    assert "git+https" not in workflow
+    assert "not on PyPI yet" not in workflow
     assert (ROOT / "LICENSE").read_text().startswith("MIT License")
     assert "0.1.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
